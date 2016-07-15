@@ -1,8 +1,9 @@
-Welcome to the james gone's knowledge wiki!
-https://github.com/james-gone/knowledge/wiki
-记录个人的知识点和分享。
+**Welcome to the james gone's knowledge wiki!**  
+https://github.com/james-gone/knowledge/wiki  
 
-# [软件知识体系](https://github.com/james-gone/knowledge/wiki/software) 
+**记录个人的知识点和分享**
+
+# [软件知识体系][]
 ***
 
 
@@ -36,6 +37,8 @@ Web Design for Everybody 专项课程
 
 * 欧俊信息-广电运通产品生命周期（PLM）系统实施
 * 欧俊信息-大长江3D数据系统建设项目
-* 德赛西威汽车电子SmarTeam升级¶
+* 德赛西威汽车电子SmarTeam升级
+
+[软件知识体系]:<./软件知识体系>
 
 
