@@ -2,43 +2,55 @@
 https://github.com/james-gone/knowledge/wiki  
 
 **记录个人的知识点和分享**
-
-# [软件知识体系][]
 ***
 
 
-# [PDM] 和 [PLM]
-
-# [读书和学习]
-
-特斯拉将如何改变世界 \ 产品经理 \ 软件产品研发项目立项 \ 那么我们应该如何让会议变得更好呢？
-架构之路 \ 破坏性创新 \ 大规模业余化 \ mooc教育怎么样了
-软件工程原则 \ Rails和产品规划 \ 创业型的软件开发项目管理
+[软件知识体系][]  [PDM][] 和 [PLM][] 
 ***
 
-Behavior-Driven Development概念思考
-
-西门子TeamCenter Foundation-2015-04-03-深圳
+[读书和学习][][ruby on rails 学习][ror]
+[特斯拉将如何改变世界][] \ [产品经理][] \ [软件产品研发项目立项][] \ [那么我们应该如何让会议变得更好呢？][]
+[架构之路][] \ [破坏性创新][] \ [大规模业余化][] \ [mooc教育怎么样了][]
+[软件工程原则][]\ [Rails和产品规划][] \ [创业型的软件开发项目管理][]
+[Behavior-Driven Development概念思考][]
 ***
 
-ruby on rails 学习
+[西门子TeamCenter Foundation-2015-04-03-深圳][]
+***
 
--------------------
 Coursera课程学习
-Ruby on Rails Web Development Specialization
-Web Design for Everybody 专项课程
+[Ruby on Rails Web Development Specialization][]
+[Web Design for Everybody 专项课程][]
 
--------------------
-项目实施管理
-项目售前工作
+***
+
+[项目实施管理][]
+[项目售前工作][]
 
 ------------------------
-# [项目实施]
+[项目实施]
 
-* 欧俊信息-广电运通产品生命周期（PLM）系统实施
-* 欧俊信息-大长江3D数据系统建设项目
-* 德赛西威汽车电子SmarTeam升级
+* [欧俊信息-广电运通产品生命周期（PLM）系统实施][]
+* [欧俊信息-大长江3D数据系统建设项目][]
+* [德赛西威汽车电子SmarTeam升级][]
 
 [软件知识体系]:<./软件知识体系>
+[PDM]
+[PLM]
+[读书和学习]
+[ror]
+[特斯拉将如何改变世界]
+[产品经理]
+[软件产品研发项目立项]
+[那么我们应该如何让会议变得更好呢？]
+[架构之路]
+[破坏性创新]
+[大规模业余化]
+[mooc教育怎么样了]
+[软件工程原则]
+[Rails和产品规划]
+[创业型的软件开发项目管理]
+[Behavior-Driven Development概念思考]
+
 
 
