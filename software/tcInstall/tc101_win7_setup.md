@@ -1,22 +1,21 @@
-Tc101-win7-setup
-1. computername=jamesWIN7 james/guan
-1. qqpinyin\vim\totalcommander\adobe reader xi\office2007\firefox27.1
-1. setup jdk 
-1. jdk7u45 64bit
+- computername=jamesWIN7 james/guan  
+- qqpinyin\vim\totalcommander\adobe reader xi\office2007\firefox27.1  
+-  setup jdk   
+1. jdk7u45 64bit  
 ``` setx java_home c:\java\jdk1.7.0_45 ```
 ``` setx jre_home c:\java\jdk1.7.0_45 ```
 ``` setx path c:\java\jdk1.7.0_45;%path% ```
 ``` setx oracle_home c:\app\oracle11gr2\product\11.2.0\dbhome_1\ ```
-1. oracle11gr2 64bit
-    1. netca
-    1. copy dbtemplate
+- oracle11gr2 64bit  
+    1. netca  
+    2. copy dbtemplate  
         1. copy tc10.1.0_win64_*.zip c:\tools
-        1. mkdir tc10.1
-        1. move tc10.1.0* tc10.1
-        1. cd tc10.1
-        1. unzip tc10.1*
-        1. copy c:\tools\tc10.1\tc\db_scripts\oracle\* c:\app\oracle11gr2\product\11.2.0\dbhome_1\assistants\dbca\templates\
-    1. dbca SID=tc10
+        2. mkdir tc10.1
+        3. move tc10.1.0* tc10.1
+        4. cd tc10.1
+        5. unzip tc10.1*
+        6. copy c:\tools\tc10.1\tc\db_scripts\oracle\* c:\app\oracle11gr2\product\11.2.0\dbhome_1\assistants\dbca\templates\
+    3. dbca SID=tc10
 < lisener can\'t start?\'
     1. add host 10.0.2.15 jamesWIN7
 ``` cd oracle_home\bin
