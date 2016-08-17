@@ -54,7 +54,7 @@
 
 - 复制数据库创建脚本模板到oracle模板目录
 ``` from d:\tc11.2\tc\db_scripts\oracle\*.* to d:\oracle\product\12.1.0\dbhome_1\assistants\dbca\templates\ ```
-- 以 **管理员权限** 运行 dbca
+- 以 **管理员权限** 运行 ```dbca```
     - Create Database Next
     - Advanced Mode Next
     - Select a template   
@@ -69,7 +69,7 @@
     - 默认 选择 File System Next
     - Database Options Next
     - 初始化参数 字符集页面，Character Sets Next    
-      ** Use Unicode(AL32UTF8) **   
+      **Use Unicode(AL32UTF8)**   
       Default Language:**Simplified Chinese**  
       Default Territory:**China**
     - 默认勾选 Create Database Next
@@ -102,7 +102,7 @@
     - Server Enhancements-->Fie Management --> FMS Server Cache
     - Extensions --> Teamcenter Integration for NX --> NX Part Family Classification Integration
     - Extensions --> Teamcenter Integration for NX --> NX Foundation
-    - Install Directory 安装目录文件夹 d:\Siemens\Teamcenter11 Next
+    - Install Directory 安装目录文件夹 ```d:\Siemens\Teamcenter11``` Next
 - JDK ```D:\Java\jdk1.7.0_80``` Next
 - BMIDE 模板 添加 NX Foundation(nxOtcin) Next
 - FSC 保持默认 Next
@@ -112,11 +112,11 @@
     - 选择2-填充数据库，创建数据文件目录 Next
 - 数据库基础
     - 数据库服务器 选择 oracle
-    - Host: jamesWIN2012
-    - Service:tc11
-    - Port:1521
-    - User:infodba
-    - Password:infodba
+    - Host: ```jamesWIN2012```
+    - Service:```tc11```
+    - Port:```1521```
+    - User:```infodba```
+    - Password:```*******```
     - Data Directory：数据目录 ```d:\Siemens\tcdata``` Next
 - Volume Information
     - Name volume
@@ -128,8 +128,8 @@
 - Password Security 默认 Next
 - 字符集 UTF8 Next
 - MUX Multiplexing Proxy 默认 Next
-- pool_server Server Host:jamesWIN2012 其它默认 Next
-- Server Manager TreeCache 添加 localhost:17810 Next
+- pool_server Server Host:```jamesWIN2012``` 其它默认 Next
+- Server Manager TreeCache 添加 ```localhost:17810``` Next
 - 2-tier server 默认 Next
 - FCC 默认 Next
 - FCC Parents 默认 Next
