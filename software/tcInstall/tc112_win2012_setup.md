@@ -35,12 +35,12 @@
 - Web 层支持
     - Java EE web 层
 	- JRE 环境  
-< 安装JDK1.7.0_80 WIN64位
+	``` 安装JDK1.7.0_80 WIN64位```
 
 - J2EE应用服务器
 - dotNet web 层
     - 安装 IIS
-    - 安装 .NET framework
+    - 安装 dotNET framework
 
 - Web server
 - 其它第三方软件
@@ -62,15 +62,15 @@
     - Golbal Database Name:和 SID Next  
       **tc11**
     - 配置数据库的EM端口 默认5500 Next
-    - Use the Same Administrative Password for All Accounts
-    <  Password:James@2012 
-    <  Oracle Home User Password:****2012*
+    - Use the Same Administrative Password for All Accounts  
+    	``` Password:James@2012 ```
+    	``` Oracle Home User Password:****2012* ```
     - 勾选当前的监听 Next
     - 默认 选择 File System Next
     - Database Options Next
-    - 初始化参数 字符集页面，Character Sets Next  
-      ** Use Unicode(AL32UTF8) ** 
-      Default Language:**Simplified Chinese**
+    - 初始化参数 字符集页面，Character Sets Next    
+      ** Use Unicode(AL32UTF8) **   
+      Default Language:**Simplified Chinese**  
       Default Territory:**China**
     - 默认勾选 Create Database Next
     - 创建汇总页 Finish
@@ -103,7 +103,7 @@
     - Extensions --> Teamcenter Integration for NX --> NX Part Family Classification Integration
     - Extensions --> Teamcenter Integration for NX --> NX Foundation
     - Install Directory 安装目录文件夹 d:\Siemens\Teamcenter11 Next
-- JDK D:\Java\jdk1.7.0_80 Next
+- JDK ```D:\Java\jdk1.7.0_80``` Next
 - BMIDE 模板 添加 NX Foundation(nxOtcin) Next
 - FSC 保持默认 Next
 - 操作系统管理员密码 ****2012 *Next
@@ -117,13 +117,13 @@
     - Port:1521
     - User:infodba
     - Password:infodba
-    - Data Directory：数据目录 d:\Siemens\tcdata Next
+    - Data Directory：数据目录 ```d:\Siemens\tcdata``` Next
 - Volume Information
     - Name volume
-    - Directory: d:\Siemens\volume Next
+    - Directory: ```d:\Siemens\volume``` Next
 - Foundation Settings
-    - Windows 临时卷缓存目录 d:\Temp\transientVolume_infodba Next
-- Flex license client 添加28000@jamesWIN2012 Next
+    - Windows 临时卷缓存目录 ```d:\Temp\transientVolume_infodba``` Next
+- Flex license client 添加```28000@jamesWIN2012``` Next
 - TC 管理员用户 infodba Next
 - Password Security 默认 Next
 - 字符集 UTF8 Next
@@ -142,4 +142,4 @@
 - [TC11-4层服务安装][]
 - [Inventor集成][]
 - [Solidworks集成][]
-- ** [TC11.2-WIN2012服务器端服务启动顺序][] **
+- **[TC11.2-WIN2012服务器端服务启动顺序][]**
