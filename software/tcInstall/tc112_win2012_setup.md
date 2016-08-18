@@ -145,4 +145,4 @@
 - **[TC11.2-WIN2012服务器端服务启动顺序][]**
 
 
-[TC11.2支持的操作系统](https://github.com/james-gone/knowledge/wiki/tc112支持的操作系统)
+[TC11.2支持的操作系统]:<https://github.com/james-gone/knowledge/wiki/tc112支持的操作系统>
