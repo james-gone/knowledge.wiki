@@ -44,6 +44,7 @@ sqlplus>;alter database archivelog;
 sqlplus>;alter database open;
 sqlplus>;shutdown immediate;
 ```
+
             - 执行数据库冷备份
 当数据库运行在归档模式下，数据库恢复过程要求使用冷备份时，归档日志是必需的。
             - 正常启动数据库，并确认数据库运行在归档模式
@@ -76,15 +77,16 @@ sqlplus >; archive log list; 也会显示数据库是否归档模式
     1. export的命令选项说明
 Oracle数据库的exp工具提供tables、users、full database、tablespace四种级别的导出方式，把指定的数据库内容导出到一个或者多个oracle二进制文件中，该文件只允许用imp工具来读取，imp的命令选项可用imp help=y来查阅。
 您可以通过输入 EXP 命令以及各种自变量来控制“导出”的运行方式。要指定参数，您可以使用关键字：
-格式：EXP KEYWORD=value 或 KEYWORD=(value1,value2,...,valueN)
-实例：EXP SCOTT/TIGER GRANTS=Y TABLES=(EMP,DEPT,MGR)
+格式：```EXP KEYWORD=value 或 KEYWORD=(value1,value2,...,valueN)```
+实例：```EXP SCOTT/TIGER GRANTS=Y TABLES=(EMP,DEPT,MGR)```
 或 TABLES=(T11,T12)，如果 T1 是分区表
 USERID 必须是命令行中的第一个参数。
 
 下列关键字仅用于可传输的表空间
-TRANSPORT_TABLESPACE 导出可传输的表空间元数据 (N)
-TABLESPACES 将传输的表空间列表
-5.2 export备份数据库的脚本文件expbackup.bat
+```TRANSPORT_TABLESPACE 导出可传输的表空间元数据 (N)```
+```TABLESPACES 将传输的表空间列表```
+
+    2. export备份数据库的脚本文件expbackup.bat
 
 6. 各种备份策略的自动执行方法
 
@@ -105,15 +107,15 @@ time 指定运行命令的时间。
 /next:date[,...] 指定在下一个指定日期(如下周四)运行命令。如果省略日期，则默认为在每月的本日运行。
 "command" 准备运行的 Windows NT 命令或批处理程序。
 举例如下：
-(1) 每周五19:00执行冷备份
+- 每周五19:00执行冷备份
 ```
 at 19:00 /every:F "coldbak.cmd" 
 ```
-(2) 每周二20:00执行热备份
+- 每周二20:00执行热备份
 ```
 at 20:00 /every:T "coldbak.cmd" 
 ```
-(3) 每周一、二、三、四、五21:00执行export备份
+- 每周一、二、三、四、五21:00执行export备份
 ```
 at 20:00 /every:M,T,W,Th,F "expbak.cmd"
 ```
