@@ -44,7 +44,8 @@
 
 - 配置连接到Teamcenter
     - TCAI2APP_UTF-8.PAR 适用于单个登录的windows用户
-
+![](https://github.com/james-gone/knowledge/blob/master/images/tcai-edit-connection.png)
+![](https://github.com/james-gone/knowledge/blob/master/images/tcai105-2.PNG)
 - 添加2层连接方式 corbaloc:iiop:localhost:<portnumber>/<servername>
 
 ```TC_SERVER_NAME corbaloc:iiop:localhost:1572/TcServer1/
@@ -53,10 +54,14 @@ TC_SERVER_TITLE 2tier```
 #### TCAI105使用
 
 - 初始界面，登录前
-!./tcai105-1.PNG
+![](https://github.com/james-gone/knowledge/blob/master/images/tcai105-1.PNG)
 - 登录成功后 未打开本地的零件时
+![](https://github.com/james-gone/knowledge/blob/master/images/tcai105-3.PNG)
 - 登录成功后 打开一个本地的零件时
+![](https://github.com/james-gone/knowledge/blob/master/images/tcai105-4.PNG)
 - 初始保存界面，已经点击了指派ID后。
+![](https://github.com/james-gone/knowledge/blob/master/images/tcai105-5.PNG)
 - 初次保存进系统后，同步生成jt轻量化文件。
+![](https://github.com/james-gone/knowledge/blob/master/images/tcai105-6.PNG)
 
 
