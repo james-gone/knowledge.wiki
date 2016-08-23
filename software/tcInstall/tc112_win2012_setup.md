@@ -1,7 +1,7 @@
 ### 平台安装准备
 
 - 操作系统支持[TC11.2支持的操作系统][]
-    - 服务器端 [win2012操作系统安装]
+    - 服务器端 [win2012操作系统安装][]
     - 客户端
     - windows 注意事项
         - ```C:\Temp```文件夹必须存在，并且[对全部的用户获取完整权限][]
@@ -146,3 +146,4 @@
 
 
 [TC11.2支持的操作系统]:<https://github.com/james-gone/knowledge/wiki/tc112支持的操作系统>
+[win2012操作系统安装]:<https://github.com/james-gone/knowledge/wiki/win2012操作系统安装>
