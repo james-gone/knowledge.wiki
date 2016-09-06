@@ -27,4 +27,7 @@ make prefix=/usr/local all
 # Install into /usr/local/bin
 sudo make prefix=/usr/local install
 ```
-4. focxit 
+4. chromium 
+```sudo apt-get install chromium-browser```
+
+5. focxit 
