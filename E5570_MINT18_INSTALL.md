@@ -18,9 +18,9 @@ sudo apt-get install -y libcurl4-openssl-dev libexpat1-dev gettext libz-dev libs
 
 # Download and compile from source
 cd /tmp
-curl --remote-name --progress https://www.kernel.org/pub/software/scm/git/git-2.7.4.tar.gz
-echo '7104c4f5d948a75b499a954524cb281fe30c6649d8abe20982936f75ec1f275b  git-2.7.4.tar.gz' | shasum -a256 -c - && tar -xzf git-2.7.4.tar.gz
-cd git-2.7.4/
+curl --remote-name --progress https://www.kernel.org/pub/software/scm/git/git-2.9.3.tar.gz
+echo 'a252b6636b12d5ba57732c8469701544c26c2b1689933bd1b425e603cbb247c0  git-2.9.3.tar.gz' | shasum -a256 -c - && tar -xzf git-2.9.3.tar.gz
+cd git-2.9.3/
 ./configure
 make prefix=/usr/local all
 
