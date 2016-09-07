@@ -48,3 +48,10 @@ from https://www2.ati.com/drivers/linux/amdgpu-pro_16.30.3-315407.tar.xz
 tar -Jxvf amdgpu-pro_16.30.3-315407.tar.xz
 
 ```
+7. vim
+```sudo apt-get install vim```
+
+8. ssh-key
+```sssh-keygen -t rsa -C "gz5@qq.com"```
+查看 /home/james/.ssh/id_rsa.pub内容
+添加 ssh pub key 到git.oschina.net内
