@@ -57,5 +57,6 @@ tar -Jxvf amdgpu-pro_16.30.3-315407.tar.xz
 添加 ssh pub key 到git.oschina.net内
 
 9. 配置git注释不显示中文
+
 ```git config --global core.quotepath false
 ```
