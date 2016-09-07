@@ -31,3 +31,20 @@ sudo make prefix=/usr/local install
 ```sudo apt-get install chromium-browser```
 
 5. focxit 
+```
+sudo apt-get install fcitx fcitx-table fcitx-ui-classic fcitx-frontend-all fcitx-config-common fcitx-config-gtk fcitx-config-gtk2 fcitx-tools fcitx-module-dbus fcitx-libs-qt libopencc1
+```
+```
+sudo apt-get install fcitx fcitx-googlepinyin
+```
+
+6. amd gpu driver
+```
+sudo apt-get install build-essential linux-headers-$(uname -r)
+```
+download amdgpu-pro_16.30.3-315407.tar.xz  
+from https://www2.ati.com/drivers/linux/amdgpu-pro_16.30.3-315407.tar.xz
+```
+tar -Jxvf amdgpu-pro_16.30.3-315407.tar.xz
+
+```
