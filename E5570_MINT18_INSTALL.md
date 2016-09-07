@@ -30,15 +30,15 @@ sudo make prefix=/usr/local install
 4. chromium 
 ```sudo apt-get install chromium-browser```
 
-5. focxit 
+5. focxit 在图形的langue设置内添加fcitx的支持 重新登录后可以使用。
 ```
 sudo apt-get install fcitx fcitx-table fcitx-ui-classic fcitx-frontend-all fcitx-config-common fcitx-config-gtk fcitx-config-gtk2 fcitx-tools fcitx-module-dbus fcitx-libs-qt libopencc1
 ```
 ```
-sudo apt-get install fcitx fcitx-googlepinyin
+sudo apt-get install fcitx fcitx-googlepinyin  谷歌拼音没有起效
 ```
 
-6. amd gpu driver
+6. amd gpu driver  amd还没有支持R7 M370 在linux 的驱动
 ```
 sudo apt-get install build-essential linux-headers-$(uname -r)
 ```
