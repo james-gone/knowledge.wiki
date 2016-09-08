@@ -1,14 +1,14 @@
-1. virtualbox
+### virtualbox
 ```
 chmod +x virtualbox.run
 sudo ./virtualbox.run
 ```
-2. update  upgrade
+### update  upgrade
 ```
 sudo apt-get update
 sudo apt-get upgrade
 ```
-3. git git-2.9.3
+### git git-2.9.3
 ```
 # Remove packaged Git
 sudo apt-get remove git-core
@@ -27,18 +27,18 @@ make prefix=/usr/local all
 # Install into /usr/local/bin
 sudo make prefix=/usr/local install
 ```
-4. chromium 
+### chromium 
 ```sudo apt-get install chromium-browser```
 
-5. focxit 在图形的langue设置内添加fcitx的支持 重新登录后可以使用。
+### focxit 在图形的langue设置内添加fcitx的支持 重新登录后可以使用。
 ```
-sudo apt-get install fcitx fcitx-table fcitx-ui-classic fcitx-frontend-all fcitx-config-common fcitx-config-gtk fcitx-config-gtk2 fcitx-tools fcitx-module-dbus fcitx-libs-qt libopencc1
+~~sudo apt-get install fcitx fcitx-table fcitx-ui-classic fcitx-frontend-all fcitx-config-common fcitx-config-gtk fcitx-config-gtk2 fcitx-tools fcitx-module-dbus fcitx-libs-qt libopencc1~~
 ```
 ```
-sudo apt-get install fcitx fcitx-googlepinyin  谷歌拼音没有起效
+~~sudo apt-get install fcitx fcitx-googlepinyin~~  谷歌拼音没有起效
 ```
 
-6. amd gpu driver  amd还没有支持R7 M370 在linux 的驱动
+### amd gpu driver  amd还没有支持R7 M370 在linux 的驱动
 ```
 sudo apt-get install build-essential linux-headers-$(uname -r)
 ```
@@ -48,15 +48,25 @@ from https://www2.ati.com/drivers/linux/amdgpu-pro_16.30.3-315407.tar.xz
 tar -Jxvf amdgpu-pro_16.30.3-315407.tar.xz
 
 ```
-7. vim
+### vim
 ```sudo apt-get install vim```
 
-8. ssh-key
+### ssh-key
 ```sssh-keygen -t rsa -C "gz5@qq.com"```
 查看 /home/james/.ssh/id_rsa.pub内容
 添加 ssh pub key 到git.oschina.net内
 
-9. 配置git注释不显示中文
+### 配置git注释显示中文，不显示UTF数字
 ```
 git config --global core.quotepath false
+```
+### ruby  按照gitlab官方文档安装
+```
+mkdir /tmp/ruby && cd /tmp/ruby
+curl --remote-name --progress https://cache.ruby-lang.org/pub/ruby/2.3/ruby-2.3.1.tar.gz
+echo 'c39b4001f7acb4e334cb60a0f4df72d434bef711  ruby-2.3.1.tar.gz' | shasum -c - && tar xzf ruby-2.3.1.tar.gz
+cd ruby-2.3.1
+./configure --disable-install-rdoc
+make
+sudo make install
 ```
