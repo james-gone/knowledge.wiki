@@ -70,3 +70,28 @@ cd ruby-2.3.1
 make
 sudo make install
 ```
+Install the Bundler Gem:
+```
+sudo gem install bundler --no-ri --no-rdoc
+```
+
+update rubygem
+```
+sudo apt-get remove rubygems
+git clone https://github.com/rubygems/rubygems.git
+cd rubygems/
+git clone https://github.com/bundler/bundler.git
+sudo ruby setup.rb
+gem -v
+2.6.6
+```
+
+Modify gem source
+```
+gem source -l
+gem sources --remove http://rubygems.org
+gem sources --add https://gems.ruby-china.org/
+```
+### smplayer
+``` sudo apt-get install smplayer
+```
