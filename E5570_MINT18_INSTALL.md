@@ -50,6 +50,8 @@ tar -Jxvf amdgpu-pro_16.30.3-315407.tar.xz
 ```
 ### vim
 ```sudo apt-get install vim```
+- Janus: Vim Distribution
+```curl -L https://bit.ly/janus-bootstrap | bash```
 
 ### ssh-key
 ```sssh-keygen -t rsa -C "gz5@qq.com"```
@@ -93,5 +95,6 @@ gem sources --remove http://rubygems.org
 gem sources --add https://gems.ruby-china.org/
 ```
 ### smplayer
+
 ``` sudo apt-get install smplayer
 ```
