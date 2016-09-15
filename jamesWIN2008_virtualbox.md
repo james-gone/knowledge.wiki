@@ -8,24 +8,17 @@
 - I accept the license terms
 - Custom (advanced)
 - select Disk 0
-- 
- 
-```
-user name: james
-computer name: jamesWIN7
-password: ****
-Time zone: UTC+08:00  Being, Chongqing, Hong Kong
-```
-
+- user name: Administrator
+- computer name: jamesWIN2008
+- password: ****@2008
 - setup VirtualBox Guest Additions
 - restart
-
 
 ### update
 
 ```
 Start ---> Control Panel
----> All Control Panel Items
----> Windows Update
+---> System and Security
+---> Windows Update---> Change settings ---> Check for updates 
 ---> Check for updates
 ---> 
