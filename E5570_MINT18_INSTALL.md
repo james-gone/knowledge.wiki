@@ -37,6 +37,8 @@ sudo make prefix=/usr/local install
 ```
 ~~sudo apt-get install fcitx fcitx-googlepinyin~~  谷歌拼音没有起效
 ```
+在安装 fcitx-sunpinyin 后从配置内添加， 取消勾选 Only show current language 后搜索选择 fcitx-sunpinyin添加。
+
 
 ### amd gpu driver  amd还没有支持R7 M370 在linux 的驱动
 ```
