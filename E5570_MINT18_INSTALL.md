@@ -65,6 +65,7 @@ tar -Jxvf amdgpu-pro_16.30.3-315407.tar.xz
 git config --global core.quotepath false
 ```
 ### ruby  按照gitlab官方文档安装
+
 ```
 mkdir /tmp/ruby && cd /tmp/ruby
 curl --remote-name --progress https://cache.ruby-lang.org/pub/ruby/2.3/ruby-2.3.1.tar.gz
@@ -74,12 +75,12 @@ cd ruby-2.3.1
 make
 sudo make install
 ```
-Install the Bundler Gem:
+- Install the Bundler Gem:
 ```
 sudo gem install bundler --no-ri --no-rdoc
 ```
 
-update rubygem
+- update rubygem
 ```
 sudo apt-get remove rubygems
 git clone https://github.com/rubygems/rubygems.git
@@ -90,15 +91,17 @@ gem -v
 2.6.6
 ```
 
-Modify gem source
+- Modify gem source
 ```
 gem source -l
 gem sources --remove http://rubygems.org
 gem sources --add https://gems.ruby-china.org/
 ```
+
 ### smplayer
 
-``` sudo apt-get install smplayer
+``` 
+sudo apt-get install smplayer
 ```
 
 ### typora
