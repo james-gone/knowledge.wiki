@@ -118,3 +118,14 @@ sudo apt-get update
 # install typora
 sudo apt-get install typora
 ```
+
+### media play
+
+```
+sudo apt install gstreamer1.0-plugins-ugly
+sudo apt install gstreamer1.0-plugins-ugly*
+sudo apt install gstreamer1.0-plugin-bad-video*
+sudo apt install gstreamer1.0-plugins-bad-video*
+```
+### tree 
+`sudo apt install tree`
