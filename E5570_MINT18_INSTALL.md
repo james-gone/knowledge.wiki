@@ -97,9 +97,11 @@ gem source -l
 gem sources --remove http://rubygems.org
 gem sources --add https://gems.ruby-china.org/
 ```
-
+- rspec
+`sudo gem install rspec`
 ### smplayer
-
+- golum
+`gem install gollum`
 ``` 
 sudo apt-get install smplayer
 ```
