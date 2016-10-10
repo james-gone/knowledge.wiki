@@ -130,10 +130,12 @@
   - 创建数据库实例
 
     - 准备创建数据库的模板文件。将Teamcenter安装包，两个zip包解压缩到本地同一个文件夹`D:\tools\tc83`下，复制Teamcenter安装包内`D:\tools\tc83\tc\db_scritps\oracle\*`所有模板文件到`D:\app\james\product\11.2.0\dbhome_1\assistants\dbca\templates\`目录下。
+
     > 主要的模板文件是：`d:\tools\tc83\tc\db_scripts\oracle\Teamcenter_Oracle11g.dbt`是11g的，10g的文件名是`Teamcenter_Oracle10g.dbt`。
     > 在模板文件内，调用脚本`tc_create_user_ilog.sql`，以windows系统认证登陆。
     > 在`tc_create_user_ilog.sql`再调用脚本`create_user.sql`创建`infodba`用户，授权和设置密码，设定默认表空间和临时表空间。
     > 在模板文件内，设定了数据库创建的参数配置，比如：`process`进程数为`150`,恢复文件大小设定为`2048`（应该改为4096），`db_name`为`tc`，`intance_name`为`tc`,等。
+
     - 启动命令创建数据库实例。windows运行 `dbca`，开始界面，**下一步**
     - 默认 创建数据库， **下一步**
     - 选择 **Teamcenter Oracle11g**， **下一步**
