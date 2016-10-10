@@ -122,14 +122,47 @@
     - 监听程序配置完成，**完成** 。
 
       > 监听会注册为 windows 的一个服务在后台持续运行。当有外部的网络通信，用TCP协议访问1521端口时，监听服务识别该请求，并转给oracle程序进行相应处理。
+
+    - 监听配置完成后，oracle_home 环境变量设置，后可能会找不到监听程序。
+
+      > 监听不能正常启动的时候，进`cmd`用`d:\app\james\product\11.2.0\dbhome_1\BIN>LSNRCTL.EXE status`命令查看监听的状态。
+
   - 创建数据库实例
-    - 准备创建数据库的模板文件。
+
+    - 准备创建数据库的模板文件。将Teamcenter安装包，两个zip包解压缩到本地同一个文件夹`D:\tools\tc83`下，复制Teamcenter安装包内`D:\tools\tc83\tc\db_scritps\oracle\*`所有模板文件到`D:\app\james\product\11.2.0\dbhome_1\assistants\dbca\templates\`目录下。
+    > 主要的模板文件是：`d:\tools\tc83\tc\db_scripts\oracle\Teamcenter_Oracle11g.dbt`是11g的，10g的文件名是`Teamcenter_Oracle10g.dbt`。
+    > 在模板文件内，调用脚本`tc_create_user_ilog.sql`，以windows系统认证登陆。
+    > 在`tc_create_user_ilog.sql`再调用脚本`create_user.sql`创建`infodba`用户，授权和设置密码，设定默认表空间和临时表空间。
+    > 在模板文件内，设定了数据库创建的参数配置，比如：`process`进程数为`150`,恢复文件大小设定为`2048`（应该改为4096），`db_name`为`tc`，`intance_name`为`tc`,等。
+    - 启动命令创建数据库实例。windows运行 `dbca`，开始界面，**下一步**
+    - 默认 创建数据库， **下一步**
+    - 选择 **Teamcenter Oracle11g**， **下一步**
+    - 全局数据库名`tc83`,SID`tc83`,  **下一步**
+    - 默认，配置 Enterprise Manager， **下一步**
+    - 修改，所有账户使用同一管理口令，`****25`， **下一步**
+    > 口令不满足复杂度要求时，会提示`是否继续`，可以点**是**，继续。
+    - 默认，文件系统，使用模板中的数据库文件位置。 **下一步**
+    - 指定快速恢复区，修改，快速恢复区大小为`4096`,  **下一步**
+    - 默认，数据库组件。 **下一步**
+    - 默认，内存定制。默认调整大小内，进程`150`。字符集，Windows环境默认设置为`ZHS16GBK`，**下一步**
+    > 正式生产服务器，内存的配置和进程数，需要按硬件配置进行调整。
+    > 正式生产服务器，字符集，`ZHS16GBK`只支持中英文字符，对非英语环境使用时，需要调整修改。
+    - 默认，数据库存储，**下一步**。默认，创建数据库，**完成**。创建数据库概要，**确定**。
+    > 创建数据过程中，在38%的时候停留时间较长，需要等待。
 
 - vcredist
 
+  > 默认Teamcenter安装过程中，会正常安装`vcredist_x86`和`vcredist2008_x86`.如果安装完成有文件上传异常时，需要检查是否正常安装了以上的两个组件。位置在安装包的`d:\tools\tc83\additional_applications\vcredist_x86\`
+
 - dotNet
 
+  > 基于 dotNET环境的4层架构时需要安装。一般比较少用。
+
 - http服务
+
+  > 提供单独的OTW安装服务。
+  >
+  > 负载均衡时，提供反向代理的http服务入口。
 
   - apache
 
@@ -145,5 +178,8 @@
 
 #### 安装过程
 
-
+- License server installation 安装license管理器
+- Teamcenter two-tier installation 安装2层
+- Teamcenter four-tier installation 安装4层
+- 安装
 
