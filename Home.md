@@ -33,6 +33,7 @@ Coursera课程学习
 * [欧俊信息-广电运通产品生命周期（PLM）系统实施][GRGB-plm项目实施]
 * [欧俊信息-大长江3D数据系统建设项目][Haojue项目实施]
 * [德赛西威汽车电子SmarTeam升级][]
+* [广西玉柴优化项目](yuchaiProject)
 
 [软件知识体系]:<./软件知识体系>
 [PDM]:<./PDM>
@@ -59,4 +60,3 @@ Coursera课程学习
 [GRGB-plm项目实施]:<./GRGB-plm项目实施>
 [Haojue项目实施]:<./Haojue项目实施>
 [德赛西威汽车电子SmarTeam升级]:<./德赛西威汽车电子SmarTeam升级>
-[广西玉柴优化项目](yuchaiProject)
