@@ -59,3 +59,4 @@ Coursera课程学习
 [GRGB-plm项目实施]:<./GRGB-plm项目实施>
 [Haojue项目实施]:<./Haojue项目实施>
 [德赛西威汽车电子SmarTeam升级]:<./德赛西威汽车电子SmarTeam升级>
+[广西玉柴优化项目](yuchaiProject)
