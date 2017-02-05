@@ -1,3 +1,5 @@
+<<GlobalToc()>>
+
 **Welcome to the james gone knowledge wiki!**  
 https://github.com/james-gone/knowledge/wiki  
 
