@@ -5,7 +5,7 @@ https://github.com/james-gone/knowledge/wiki
 ***
 
 
-[软件知识体系][]  [PDM][] 和 [PLM][] 
+[软件知识体系](软件知识体系) [PDM][] 和 [PLM][] 
 ***
 
 [读书和学习][] \ [ruby on rails 学习][ror] \ 
