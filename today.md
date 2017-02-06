@@ -8,12 +8,14 @@
   * wiki 知识库结构整理
 
 - 临时任务
-  * 提交近期在吉利项目完成的优化文档
+  * [x] 提交近期在吉利项目完成的优化文档
     + DispatcherClient\module配置说明
     + DispatcherModuel 多路并发配置说明
     + 常见Dispatcher转换JT错误类型及处理意见
     + Dispatcher转换JT，对Catpart大数据的分流
     + Dispatcher asyncservice 转换更新ProductBOP到PlantBOP
+  * [] VIS内导出整车JT数据，不能正常下载
+    + 本地先打开Professional的VIS
 
 - 想要进行开展的任务
   * Teamcenter sikll-map整理
