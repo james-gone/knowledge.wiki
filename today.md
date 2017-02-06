@@ -7,6 +7,9 @@
   * Teamcenter Server 服务器安装架构指导意见
   * wiki 知识库结构整理
 
+- 临时任务
+  * 提交近期在吉利项目完成的优化文档
+
 - 想要进行开展的任务
   * Teamcenter sikll-map整理
   * 客户关系管理之license文件管理
