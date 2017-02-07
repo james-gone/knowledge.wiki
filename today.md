@@ -16,8 +16,8 @@
       - 再次加载
       - 导出3D-JT
       - 出错的dll   ntdll.dll 网上搜索没有明确的解决方案，是ntdll.dll是windows本身的dll，可能和nVidia显卡驱动有关系。win7\8\10都有
-    + ~过程中，问题，怀疑与LICENSE的服务紧张和内存占用有关~
-      - ~排除License问题~
+    + ~~过程中，问题，怀疑与LICENSE的服务紧张和内存占用有关~~
+      - ~~排除License问题~~
     + ME现场情况
       - VIS   MOCKUP
       - LICENSE 172.18.88.5
