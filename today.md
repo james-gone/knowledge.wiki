@@ -33,12 +33,16 @@
       - 更新调整otw.bat内的java参数设置
       - 更新客户端fcc.xml内的缓存为8G
       - 修改调整3项注册表内容
-        * ```HKLM\SYSTEM \CurrentControlSet\Control\Session Manager\Memory
+        * 
+```
+HKLM\SYSTEM \CurrentControlSet\Control\Session Manager\Memory
 Management
 Value Name: DisablePagingExecutive
 Value: 1
 ```
-        * ```HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\SubSystems
+        * 
+```
+HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\SubSystems
 Value Name: Optional
 Value: Empty to disable Posix
 ```
