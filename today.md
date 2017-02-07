@@ -23,6 +23,28 @@
       - LICENSE 172.18.88.5
       - 单独加载时，在内存增长到842MB后基本没有变化了
       - 显卡 NVIDIA Quadro M4000, 驱动程序20160207-10.18.13.5474
+      - 9:14 开始在TC内加载
+      - 新研发大楼是1G网络，ME是100MB网络
+      - 10:30加载完成，java内存没有超过900MB, 内存优化没有起效?
+      - 10:39 vis内加载开始, 内存超过2G。
+      - 10:41 vis内导出到d:/temp, 10:42开始保存文件
+      - windows是否有默认的内存管理设置，或者java限定大概8G?
+    + 客户端优化调试
+      - 更新调整otw.bat内的java参数设置
+      - 更新客户端fcc.xml内的缓存为8G
+      - 修改调整3项注册表内容
+        * ```HKLM\SYSTEM \CurrentControlSet\Control\Session Manager\Memory
+Management
+Value Name: DisablePagingExecutive
+Value: 1
+```
+        * ```HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\SubSystems
+Value Name: Optional
+Value: Empty to disable Posix
+```
+
+  * 以xmind重写，PLM项目技术影响因素复杂性
+  * 给陈宏伟完整的TC客户端优化参数调整方式
 
 
 - 想要进行开展的任务
@@ -40,8 +62,9 @@
   * [未知:将不确定转化为机会] 92%
   * [快乐的Linux命令行]
   * [软技能-代码之外的生存指南] 9%
-  * Teamcenter 西门子认证文档
+  * Teamcenter 
     + MT25150_S_101 18%
+    + Optimizing Teamcenter Client Performance Windows - Centric
   * [Python编程快速上手-让繁琐工作自动化] 33%
   * [LFS-BOOK-7.10] 13%
   * [精益创业-新创企业的成长思维] 43%
