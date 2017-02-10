@@ -22,14 +22,14 @@
 
 ### 配置和约定
 
-- root 管理员密码 infodba
+- root 管理员密码 tcAdmin
 - tcAdmin 安装用户密码 tcAdmin
 - 软件安装位置
-  * oracle  `/app/oracleDB/product12.1/dbhome_1/`
+  * oracle  `/opt/oracleDB/product12.1/dbhome_1/`
   * jre suse默认安装位置
   * firefox suse默认安装位置
-  * weblogic `/app/weblogic/`
-  * tc `/app/tc/`
+  * weblogic `/opt/weblogic/`
+  * tc `/opt/tc/`
 
 
 ## SUSE 操作系统安装
@@ -46,9 +46,38 @@
 
 ### 安装过程
 
+- 启动安装
+将suse的安装iso 加载到虚拟的光驱.
+启动虚拟机。
 
+- 选择 Installation 开始安装
+- 安装程序初始化中，完成后点击__Next__
+- 网络设置，直接下一步， __Next__
+- 不进行选项配置，__Next__
+- 磁盘分区设置
+  * /dev/sda1   4.00 GiB    swap   swap
+  * /dev/sda2   8.00 GiB    BtrFS  /
+  * /dev/sda3   10.00 GiB   XFS    /home
+  * /dev/sda4   38.00 GiB   XFS    /opt
+- 区域和时区设定
+  * Regin:  Asia
+  * Time Zone: Beijing
+- Desktop 默认 KDE 
+- Create New Use 创建新用户
+  * tcAdmin  密码 tcAdmin
+  * 勾选使用该密码作为系统管理员密码
+  * 取消勾选自动登录
+- 确认安装配置，开始安装
+  * Firewall will be disable  关闭防火墙
+  * SSH service will be enable 开启 SSH服务
+- 安装开始
+- 安装完成后，重新启动
+默认选择从硬盘启动
 
 ### 安装完成的配置
+
+- 以tcAdmin登录
+- 更新VirtualBox Guest Additions
 
 
 ## Oracle数据库安装
