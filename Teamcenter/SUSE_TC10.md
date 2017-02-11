@@ -77,7 +77,17 @@
 ### 安装完成的配置
 
 - 以tcAdmin登录
+  * 修改hostname：suseTC10
+
 - 更新VirtualBox Guest Additions
+  * 安装gcc make kernel-devel
+  * 安装VBoxLinuxAdditions.run
+```
+sudo zypper in gcc make kernel-devel
+sudo /mnt/dvd/VBoxLinuxAdditions.run
+```
+
+
 
 
 ## Oracle数据库安装
