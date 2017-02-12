@@ -82,17 +82,34 @@
 - 更新VirtualBox Guest Additions
   * 安装gcc make kernel-devel
   * 安装VBoxLinuxAdditions.run
+
 ```
 sudo zypper in gcc make kernel-devel
 sudo /mnt/dvd/VBoxLinuxAdditions.run
 ```
-
-
-
+- 添加host到guest虚拟的共享文件夹
+  * 在虚拟机设置内添加sharefolder tools 
+  * 在虚拟机内新建共享文件夹的挂载位置
+  * 在虚拟机内部挂载共享文件夹到指定目录
+```
+sudo mkdir /mnt/tools
+sudo /sbin/mount.vboxsf tools /mnt/tools
+```
 
 ## Oracle数据库安装
 
 ### 安装准备
+
+- 解压缩下载好的OracleDB到host主机的tools共享文件夹内
+```
+unzip tools/ORACLE/12C/linuxamd64_12102_database_1of2.zip -d ../tools/ORACLE/12C/linuxamd64/
+unzip tools/ORACLE/12C/linuxamd64_12102_database_2of2.zip -d ../tools/ORACLE/12C/linuxamd64/
+```
+- 设置SUSE Linux shell限制
+
+
+- 
+
 
 ### 安装过程
 
