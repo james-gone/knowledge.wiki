@@ -109,7 +109,9 @@ sudo /sbin/mount.vboxsf tools /mnt/tools
 
 ## Oracle数据库安装
 
-[Oracle 12c Database Quick Installation Guide](https://docs.oracle.com/database/121/LTDQI/toc.htm#BABDHHDI)
+- [Oracle 12c Database Quick Installation Guide](https://docs.oracle.com/database/121/LTDQI/toc.htm#BABDHHDI)
+
+- [Database Installation Guide](https://docs.oracle.com/database/121/LADBI/pre_install.htm#LADBI222)
 
 ### 安装准备
 
@@ -197,9 +199,24 @@ sudo rpm -qa |grep sysstat
 如果没有返回结果显示版本则进行安装
 sudo zypper in sysstat
 ```
+- JDK 7u80
+  * JDK [下载地址](http://www.oracle.com/technetwork/java/javase/downloads/java-archive-downloads-javase7-521261.html#jdk-7u80-oth-JPR)
+  * Java SE Development Kit 7u80
+    + 勾选`Accept License Agreement`
+    + 选择下载Linux x64 jdk-7u80-linux-x64.rpm
+    + 需要登录oracle的注册用户账户
+  * 安装jdk
+  * 确认java 版本
+```
+sudo rpm -Uvh jdk-7u80-linux-x64.rpm
+```
+```
+java -version
 
+//返回java正确的版本即可
+```
 
-
+- 创建Oracle需要的用户组和角色
 
 
 ### 安装过程
