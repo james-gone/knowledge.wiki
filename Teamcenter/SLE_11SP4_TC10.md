@@ -1,0 +1,192 @@
+## 安装计划和目标
+
+## 目标
+
+单机虚拟机环境，Teamcenter 服务器端基础和常用模块
+
+### 安装软件列表
+
+- 安装环境和平台软件
+
+| 简写		| 软件名称			| 软件版本 		| 说明 |
+| --- 		| --- 	 		 	| -------  		| ---- |
+| SLE 		| SUSE Linux Enterprise Server	| 11 Service Pack 4 	| 操作系统 |
+| oracleDB  	| Oracle Database		| 12.1.0.2 		| 数据库 12c |
+| jre	  	| Java Runtime Environment	| openJDK 1.8.0_121 	| 仅需要启动tem安装时|
+| firefox	| Mozilla Firefox		| 51.1.0.1		| 浏览器 |
+| weblogic	| Weblogic			| 12.1.3		| Web java容器部署环境 |
+
+- Teamcenter 模块和版本 
+
+ 
+
+### 配置和约定
+
+- root 管理员密码 tcAdmin
+- tcAdmin 安装用户密码 tcAdmin
+- 软件安装位置
+  * oracle  `/opt/oracleDB/product12.1/dbhome_1/`
+  * jre suse默认安装位置
+  * firefox suse默认安装位置
+  * weblogic `/opt/weblogic/`
+  * tc `/opt/tc/`
+
+
+## SUSE 操作系统安装
+
+### 安装准备
+
+- VirutalBOX 虚拟机软件 5.1.14 版本
+- SLE  安装iso,SLES-11-SP4-DVD-x86_64-GM-DVD1.iso,SLES-11-SP4-DVD-x86_64-GM-DVD2.iso。
+- 虚拟机配置
+  * Name: SLE_11SP4_TC10 
+  * Base Memory:8192MB 
+  * Storage: STAT 128G
+  * Network: Host-only network
+
+### 安装过程
+
+- 启动安装
+将SLE的安装iso 加载到虚拟的光驱.
+启动虚拟机。
+
+- 选择 Installation 开始安装
+- 默认 English(US), 勾选`I Agree to the License Terms.` __Next__
+- 安装程序初始化中，完成后点击__Next__
+- Media Check (optional)
+- Select Mode
+  * 默认 New Installation
+- 区域和时区设定
+  * Regin:  Asia
+  * Time Zone: Beijing
+- Choose Scenario
+  * 默认 Physical Machine
+- 确认安装配置，开始安装
+  * 默认分区只设置了swap和root
+- 安装开始
+- 安装完成后，重新启动
+默认选择从硬盘启动
+- 开始配置
+- 设置root管理员的password。`tcAdmin`
+- Hostname:`SLE11SP4TC10`
+- 关闭防火墙(正式系统需要配置好)
+- 开启SSH服务，可以用ssh远程访问
+- 不测试互联网连接
+- 默认网络服务配置
+  * 默认的CA 管理
+  * 不配置LDAP服务
+- 用户认证模式
+  * 默认的Local(/etc/passwd)
+- 新建本地用户
+  * Username:tcAdmin/tcAdmin
+- 硬件确认
+- 安装完成
+
+
+### 安装完成的配置
+
+- 以tcAdmin登录
+
+- 更新VirtualBox Guest Additions
+  * 安装gcc make kernel-devel
+  * 安装VBoxLinuxAdditions.run
+
+```
+sudo zypper in gcc make kernel-devel kernel-source
+sudo /mnt/dvd/VBoxLinuxAdditions.run
+```
+- 添加host到guest虚拟的共享文件夹
+  * 在虚拟机设置内添加sharefolder tools 
+  * 在虚拟机内新建共享文件夹的挂载位置
+  * 在虚拟机内部挂载共享文件夹到指定目录
+
+```
+sudo mkdir /home/tcAdmin/tools
+sudo /sbin/mount.vboxsf tools /mnt/tools
+```
+
+- 虚拟机快照备份
+
+## Oracle数据库安装
+
+### 安装准备
+
+- 解压缩下载好的OracleDB到host主机的tools共享文件夹内
+
+```
+unzip tools/ORACLE/12C/linuxamd64_12102_database_1of2.zip -d ../tools/ORACLE/12C/linuxamd64/
+unzip tools/ORACLE/12C/linuxamd64_12102_database_2of2.zip -d ../tools/ORACLE/12C/linuxamd64/
+```
+- 设置SUSE Linux shell限制
+
+
+- packages
+
+```
+SUSE 11
+
+The following packages (or later versions) must be installed:
+
+binutils-2.21.1-0.7.25
+gcc-4.3-62.198
+gcc-c++-4.3-62.198 
+glibc-2.11.3-17.31.1
+glibc-devel-2.11.3-17.31.1
+ksh-93u-0.6.1
+libaio-0.3.109-0.1.46
+libaio-devel-0.3.109-0.1.46
+libcap1-1.10-6.10
+libstdc++33-3.3.3-11.9
+libstdc++33-32bit-3.3.3-11.9
+libstdc++43-devel-4.3.4_20091019-0.22.17
+libstdc++46-4.6.1_20110701-0.13.9
+libgcc46-4.6.1_20110701-0.13.9
+make-3.81
+sysstat-8.1.5-7.32.1
+xorg-x11-libs-32bit-7.4
+xorg-x11-libs-7.4
+xorg-x11-libX11-32bit-7.4
+xorg-x11-libX11-7.4
+xorg-x11-libXau-32bit-7.4
+xorg-x11-libXau-7.4
+xorg-x11-libxcb-32bit-7.4
+xorg-x11-libxcb-7.4
+xorg-x11-libXext-32bit-7.4
+xorg-x11-libXext-7.4
+```
+
+
+
+### 安装过程
+
+### 安装完成的配置
+
+
+
+
+## Teamcenter 2-tier 两层服务端安装
+
+### 安装准备
+
+### 安装过程
+
+### 安装完成的配置
+
+## Teamcenter 4-tier 四层服务端安装
+
+### 安装准备
+
+### 安装过程
+
+### 安装完成的配置
+
+
+## 添加附加的模块功能
+
+### 安装准备
+
+### 安装过程
+
+### 安装完成的配置
+
+## 更多配置和维护工作
