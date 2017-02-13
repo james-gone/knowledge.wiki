@@ -109,6 +109,8 @@ sudo /sbin/mount.vboxsf tools /mnt/tools
 
 ## Oracle数据库安装
 
+[Oracle 12c Database Quick Installation Guide](https://docs.oracle.com/database/121/LTDQI/toc.htm#BABDHHDI)
+
 ### 安装准备
 
 - 解压缩下载好的OracleDB到host主机的tools共享文件夹内
@@ -121,6 +123,8 @@ unzip tools/ORACLE/12C/linuxamd64_12102_database_2of2.zip -d ../tools/ORACLE/12C
 
 
 - packages
+  * 需要安装的要求
+  * 实际安装的版本
 
 ```
 SUSE 11
@@ -154,6 +158,47 @@ xorg-x11-libxcb-7.4
 xorg-x11-libXext-32bit-7.4
 xorg-x11-libXext-7.4
 ```
+```
+SUSE 11SP4
+
+The following packages has installed:
+
+binutils-2.24-3.62
+gcc-4.3-62.200.2
+gcc-c++-4.3-62.200.2
+glibc-2.11.3-17.84.1
+glibc-devel-2.11.3-17.84.1
+ksh-93u-0.26.1
+libiao-0.3.109-0.1.46
+libaio-devel-0.3.109-0.1.46
+libcap1-1.10-6.10
+libstdc++33-3.3.3-11.9
+libstdc++33-32bit-3.3.3-11.9
+libstdc++43-devel-4.3.4_20091019-0.37.30
+libstdc++46-4.6.9-0.13.22
+libgcc46-4.6.9-0.13.22
+make-3.81-128.20
+sysstat-8.1.5-7.50.25
+xorg-x11-libs-32bit-7.4-8.26.44.1
+xorg-x11-libs-7.4.8.26.44.1
+xorg-x11-libX11-32bit-7.4-5.11.11.7
+xorg-x11-libX11-7.4.5.11.11.7
+xorg-x11-libXau-32bit-7.4-1.15
+xorg-x11-libXau-7.4-1.15
+xorg-x11-libXcb-32bit-7.4-1.29.1
+xorg-x11-libXcb-7.4-1.29.1
+xorg-x11-libXext-32bit-7.4-1.18.16
+xorg-x11-libXext-7.4-1.18.16
+```
+```
+查看packages安装的版本
+sudo rpm -qa |grep sysstat
+
+如果没有返回结果显示版本则进行安装
+sudo zypper in sysstat
+```
+
+
 
 
 
