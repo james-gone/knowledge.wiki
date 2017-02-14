@@ -244,7 +244,7 @@ java -version
 | semmns		| 32000				| 			|
 | semopm		| 100				| 			|
 | semmni		| 128				|			|
-|./3 ----------------------------|
+| --------------------------||
 | shmall		| 40% 物理内存			| /proc/sys/kernel/shmall|
 | shmmax		| 一半的物理内存		| /proc/sys/kernel/shmmax|
 | shmmni		| 4096				| /proc/sys/kernel/shmmni|
