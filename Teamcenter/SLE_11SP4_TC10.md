@@ -257,7 +257,16 @@ java -version
 | wmem_max		| 1048576			| /proc/sys/net/core/wmem_max|
 | aio-max-nr		| 1048576			| /proc/sys/fs/aio-max-nr|
 
-
+| Parameter 参数	| Command 查看命令	|
+| --------------	| --------		|
+| semmsl, semmns, semopm, semmni| /sbin/sysctl -a \| grep sem |
+| shmall, shmmax, shmmni 	| /sbin/sysctl -a \| grep shm |
+| file-max			| /sbin/sysctl -a \| grep file-max |
+| ip_local_port_range 		| /sbin/sysctl -a \| grep ip_local_port_range |
+| rmem_default			| /sbin/sysctl -a \| grep rmem_default |
+| rmem_max			| /sbin/sysctl -a \| grep rmem_max	|
+| wmem_default			| /sbin/sysctl -a \| grep wmem_default |
+| wmem_max			| /sbin/sysctl -a \| grep wmem_max	|
 
 
 ### 安装过程
