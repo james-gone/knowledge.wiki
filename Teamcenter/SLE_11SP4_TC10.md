@@ -12,8 +12,8 @@
 | --- 		| --- 	 		 	| -------  		| ---- |
 | SLE 		| SUSE Linux Enterprise Server	| 11 Service Pack 4 	| 操作系统 |
 | oracleDB  	| Oracle Database		| 12.1.0.2 		| 数据库 12c |
-| jre	  	| Java Runtime Environment	| openJDK 1.8.0_121 	| 仅需要启动tem安装时|
-| firefox	| Mozilla Firefox		| 51.1.0.1		| 浏览器 |
+| jdk		| Java SE Development Kit 	| jdk 7u80 		| java 环境|
+| firefox	| Mozilla Firefox		| 31.7.0		| 浏览器 |
 | weblogic	| Weblogic			| 12.1.3		| Web java容器部署环境 |
 
 - Teamcenter 模块和版本 
@@ -121,7 +121,6 @@ sudo /sbin/mount.vboxsf tools /mnt/tools
 unzip tools/ORACLE/12C/linuxamd64_12102_database_1of2.zip -d ../tools/ORACLE/12C/linuxamd64/
 unzip tools/ORACLE/12C/linuxamd64_12102_database_2of2.zip -d ../tools/ORACLE/12C/linuxamd64/
 ```
-- 设置SUSE Linux shell限制
 
 
 - packages
@@ -207,6 +206,7 @@ sudo zypper in sysstat
     + 需要登录oracle的注册用户账户
   * 安装jdk
   * 确认java 版本
+
 ```
 sudo rpm -Uvh jdk-7u80-linux-x64.rpm
 ```
@@ -216,7 +216,48 @@ java -version
 //返回java正确的版本即可
 ```
 
-- 创建Oracle需要的用户组和角色
+- 创建快照备份
+  * 停机创建快照，在oracle创建相应的组和用户前
+- 创建Oracle需要的用户组
+  * The Oracle Inventory group (typically, __oinstall__)
+  * The OSDBA group (typically, __dba__)
+  * The Oracle software owner (typically, __oracle__)
+  * The OSOPER group (optional. Typically, __oper__)
+  * 确认oinstall 组是否有 `less /etc/oraInst.loc`
+  * 确认dba 组是否有`grep dba /etc/group`
+  * 创建 oinstall 和 dba 组 `sudo /usr/sbin/groupadd oinstall` `sudo  /usr/sbin/groupadd dba`
+  * 确认 oracle 用户是否存在 `id oracle`, 及是否是正确的组。主要的组应该是 oinstall , 同时次要组是 dba 。
+  * 创建 oracle 用户或者调整到正确的组。
+    + 如果存在 oracle 用户，`sudo /usr/sbin/usermod -g oinstall -G dba oracle`
+    + 创建 oracle 用户， `sudo /usr/sbin/useradd -g oinstall -G dba oracle`
+  * 设置 oracle 用户的密码 `sudo passwd oracle`   tcAdmin
+
+
+- 设置SUSE Linux 内核参数和资源限制
+  * 需要设置的内核参数大于等于最小值
+  * 查看内核参数的方式
+  * 修改设置参数的方式
+
+| Parameter 参数名 	| Minimum Value 最小值 		| File 文件 		|
+| ------------- 	| --------------		| --------		|
+| semmsl		| 250 				| /proc/sys/kernel/sem	|
+| semmns		| 32000				| 			|
+| semopm		| 100				| 			|
+| semmni		| 128				|			|
+|./3 ----------------------------|
+| shmall		| 40% 物理内存			| /proc/sys/kernel/shmall|
+| shmmax		| 一半的物理内存		| /proc/sys/kernel/shmmax|
+| shmmni		| 4096				| /proc/sys/kernel/shmmni|
+| panic_on_oops		| 1				| /proc/sys/kernel/panic_on_oops|
+| file-max		| 6815744			| /proc/sys/fs/file-max |
+| ip_local_port_range	| Minimum: 9000   Maximum: 65500| /proc/sys/net/ipv4/ip_local_port_range|
+| rmem_default		| 262144			| /proc/sys/net/core/rmem_default|
+| rmem_max		| 4194304			| /proc/sys/net/core/rmem_max|
+| wmem_default		| 262144			| /proc/sys/net/core/wmem_default|
+| wmem_max		| 1048576			| /proc/sys/net/core/wmem_max|
+| aio-max-nr		| 1048576			| /proc/sys/fs/aio-max-nr|
+
+
 
 
 ### 安装过程
