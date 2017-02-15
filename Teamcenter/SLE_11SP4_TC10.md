@@ -233,7 +233,7 @@ java -version
   * 设置 oracle 用户的密码 `sudo passwd oracle`   tcAdmin
 
 
-- 设置SUSE Linux 内核参数和资源限制
+- 查看和确认SLE Linux 内核参数和资源限制
   * 需要设置的内核参数大于等于最小值
   * 查看内核参数的方式
   * 修改设置参数的方式
@@ -267,6 +267,45 @@ java -version
 | rmem_max			| /sbin/sysctl -a \| grep rmem_max	|
 | wmem_default			| /sbin/sysctl -a \| grep wmem_default |
 | wmem_max			| /sbin/sysctl -a \| grep wmem_max	|
+
+| Parameter 参数 	| 实际虚拟机查看结果数值|  需要调整 	|
+| -------- 		| ------ 		| --- 		|
+| semmsl		| 250			|   N		|	
+| semmns		| 256000		|   N		|
+| semopm		| 32			|   Y = 100	|
+| semmni		| 1024			|   N		|
+| shmall		| 1152921504606846720	|		| 
+| shmmax		| 18446744073709551615 	|		|
+| shmmni		| 4096 			|   N		|
+| file-max		| 794484		|   Y = 6815744	|
+| ip_local_port_range	| 32768  61000 		| Y= 9000 65500	|
+| rmem_default		| 126976 		| Y= 262144 	|
+| rmem_max		| 131071		| Y= 4194304	|
+| wmem_default		| 126976 		| Y= 262144	|
+| wmem_max		| 131071 		| Y= 1048576	|
+| aio-max-nr		| 65536			| Y= 1048576	|
+
+- 设置参数的方法
+  * 新建 `/etc/sysctl.conf` 文件
+  * 设置启动时加载该文件  `/sbin/chkconfig boot.sysctl.on`
+  * 更新并确认当前系统内的参数配置 `/sbin/sysctl -p` 更改参数配置后，记得加载
+  * 设置oinstall组创建共享内存段的权限
+    + 查看和确认oinstall组的GID `cat /etc/group`
+    + 添加 oinstall GID 到配置文件 `echo 1000 > /proc/sys/vm/hugetlb_shm_group`
+    + 添加`vm.hugetlb_shm_group=1000`到`/etc/sysctl.conf`，完成后加载更新并确认
+
+```
+# /etc/sysctl.conf
+fs.aio-max-nr = 1048576
+fs.file-max = 6815744
+kernel.sem = 250 256000 100 1024
+net.ipv4.ip_local_port_range = 9000 65500
+net.core.rmem_default = 262144
+net.core.rmem_max = 4194304
+net.core.wmem_default = 262144
+net.core.wmem_max = 1048586
+vm.hugetlb_shm_group = 1000
+```
 
 
 ### 安装过程
