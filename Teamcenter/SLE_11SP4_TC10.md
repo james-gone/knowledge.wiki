@@ -328,8 +328,9 @@ vm.hugetlb_shm_group = 1000
 
 ```
 # /etc/security/limits.conf 添加
-oracle 	soft 	nofile	1024
 oracle	hard	nofile	65536
+oracle 	soft 	stack	10240
+oracle	hard	stack	10240
 ```
 
 ```
