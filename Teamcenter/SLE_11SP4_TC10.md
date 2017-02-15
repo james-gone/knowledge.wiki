@@ -307,6 +307,36 @@ net.core.wmem_max = 1048586
 vm.hugetlb_shm_group = 1000
 ```
 
+- 确认安装用户 oracle 的资源限制
+  * 安装用户资源限制建议的范围
+  * 实际查询系统内的数值 以 安装用户 oracle 登录, 需要查询确认每个安装用户的限制
+  * 调整更新设置的方式 `/etc/security/limits.conf` 和 `/etc/pam.d/login`
+
+| Shell资源限制 | 资源		| 软限制(KB)	| 硬限制(KB)	|
+| -----		| -----		| --------	| -----		|
+| 打开文件数 	| nofile	| 至少 1024	| 至少 65536	|
+| 单用户活动进程| nproc		| 至少 2047	| 至少 16384	|
+| 进程栈段大小	| stack		| 至少 10240	| 至少 10240～32768 |
+| 最大锁定内存	| memlock	| 90% 当前内存	| 90% 当前内存	| 
+
+| Shell资源限制 | 查询命令	| 软限制(KB)	| 硬限制(KB)	|
+| -----		| -----		| --------	| -----		|
+| 文件数	| ulimit -Sn \r ulimit -Hn	| 1024	| 8192	|
+| 进程		| ulimit -Su \r ulimit -Hu	| 62884	| 62884	|
+| 内存段	| ulimit -Ss \r ulimit -Hs	| 8192 	| unlimited | 
+
+
+```
+# /etc/security/limits.conf 添加
+oracle 	soft 	nofile	1024
+oracle	hard	nofile	65536
+```
+
+```
+# /etc/pam.d/login 添加
+session required /lib/security/pam_limits.so
+```
+__oracle用户退出并重新登录，使配置起效__
 
 ### 安装过程
 
