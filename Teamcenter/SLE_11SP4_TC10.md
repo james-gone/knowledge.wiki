@@ -347,6 +347,27 @@ chown -R oracle:oinstall /usr/oracleDB/
 chmod -R 755 /usr/oracleDB/
 ```
 
+- 配置 Oracle 软件用户的环境变量
+  * 确认X窗口环境可以在当前执行安装的环境启动查看
+  * 确认切换到 oracle 安装用户
+  * 确认设置oracle用户的环境变量`TMP=/tmp`和`TMPDIR=/tmp`
+  * 确认`/tmp`磁盘空间大于400MB以上
+  * 确认oracle 用户的umask是`0022`.`umask`
+  * 确认当前系统内没有 `ORACLE_HOME`、`ORACLE_BASE`、`ORACLE_SID`、`TNS_ADMIN`环境变量
+  * 查看`echo $PATH`环境变量，确认`$ORACLE_HOME/bin`不在`$PATH`环境变量内.
+
+```
+unset ORACLE_HOME
+unset ORACLE_BASE
+unset ORACLE_SID
+unset TNS_ADMIN
+```
+```
+# 查看环境变量
+env |less
+```
+- 确认第一步解压缩好的oracleDB安装文件夹已经挂载好位置
+
 ### 安装过程
 
 ### 安装完成的配置
