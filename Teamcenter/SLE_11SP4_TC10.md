@@ -145,6 +145,7 @@ libstdc++33-3.3.3-11.9
 libstdc++33-32bit-3.3.3-11.9
 libstdc++43-devel-4.3.4_20091019-0.22.17
 libstdc++46-4.6.1_20110701-0.13.9
+libstdc++-devel-4.3
 libgcc46-4.6.1_20110701-0.13.9
 make-3.81
 sysstat-8.1.5-7.32.1
@@ -345,6 +346,9 @@ __oracle用户退出并重新登录，使配置起效__
 mkdir -p /usr/oracleDB/
 chown -R oracle:oinstall /usr/oracleDB/
 chmod -R 755 /usr/oracleDB/
+mkdir -p /usr/oraInventory/
+chown -R oracle:oinstall /usr/oraInventory/
+chmod -R 755 /usr/oraInventory/
 ```
 
 - 配置 Oracle 软件用户的环境变量
@@ -367,8 +371,52 @@ unset TNS_ADMIN
 env |less
 ```
 - 确认第一步解压缩好的oracleDB安装文件夹已经挂载好位置
+  * 第一步解压好的 oracleDB 安装文件夹在 vbox 的虚拟机共享文件夹
+  * 已经将共享文件夹挂载到 tcAdmin 的 home 目录下
+  * 可以设置软连接，映射链接到 oracle 的 home 目录下
+  * 查看确认 oracleDB 的安装介质有读和执行的权限
+
+```
+# 软链接
+ln -s /home/tcAdmin/tools /home/oracle/tools
+```
 
 ### 安装过程
+
+- 启动安装程序
+
+```
+# 远程 ssh -X oracle@192.168.56.101 登录可以启动OUI的界面
+cd /home/oracle/tools/ORACLE/12C/linuxamd64/database
+./runInstaller
+
+```
+
+- 安装过程
+  * __取消勾选__`I wish to receive security updates via My Oracle Support.` __Next__ 选择 `Yes` 保持.
+  * __更改选择__ `Install database software only`. __Next__
+  * 默认选择 `Single instance database installation`. __Next__
+  * __选择添加__ `Simplified Chinese` , 保留默认的 `English`. __Next__
+  * 默认选择 `Enterprise Edtion`. __Next__
+  * __更改__ `Oracle base:`位置到 `/usr/oracleDB`, `Software location`会自动更新到`/usr/oracleDB/product/12.1.0/dbhome_1`. __Next__
+  * 默认 `Inventory Directory:` 为 `/usr/oraInventory`. __Next__
+  * __更改__ `Database Operator(OSOPER) group (Optional):`为`dba`组. __Next__
+  * 检查结果有不符合的packages时，重新在系统内安装需要的包, 安装好后，重新运行`Check Again`.
+  * 检查结果，还有Swap Size不符合，OS Kernel Parameters 是Warning 可以修复。
+  * 勾选 `Ignore All`. __Next__ 确认继续。
+  * Summary 汇总确认。开始 `Install`.
+  * 安装进行中
+  * 到95%时，提示需要以root用户执行2个脚本。
+  * 执行玩脚本，点击`ok`.
+  * 安装成功，点击 `Close`
+  * 安装日志为：`usr/oraInventory/logs/installActions2017-02-16_05-36-10PM.log`
+
+```
+/usr/oraInventor/orainstRoot.sh     		# 对oraInventor执行权限的修改和组的修改
+/usr/oracleDB/product/12.1.0/dbhome_1/root.sh   # 添加环境变量，添加执行文件到`local/bin`目录 
+```
+
+- 虚拟机关机，快照备份
 
 ### 安装完成的配置
 
