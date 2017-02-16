@@ -25,11 +25,11 @@
 - root 管理员密码 tcAdmin
 - tcAdmin 安装用户密码 tcAdmin
 - 软件安装位置
-  * oracle  `/opt/oracleDB/product12.1/dbhome_1/`
+  * oracle  `/usr/oracleDB/product12.1/dbhome_1/`
   * jre suse默认安装位置
   * firefox suse默认安装位置
-  * weblogic `/opt/weblogic/`
-  * tc `/opt/tc/`
+  * weblogic `/usr/weblogic/`
+  * tc `/usr/tc/`
 
 
 ## SUSE 操作系统安装
@@ -53,7 +53,7 @@
 - 选择 Installation 开始安装
 - 默认 English(US), 勾选`I Agree to the License Terms.` __Next__
 - 安装程序初始化中，完成后点击__Next__
-- Media Check (optional)
+- Media Check (usrional)
 - Select Mode
   * 默认 New Installation
 - 区域和时区设定
@@ -222,7 +222,7 @@ java -version
   * The Oracle Inventory group (typically, __oinstall__)
   * The OSDBA group (typically, __dba__)
   * The Oracle software owner (typically, __oracle__)
-  * The OSOPER group (optional. Typically, __oper__)
+  * The OSOPER group (usrional. Typically, __oper__)
   * 确认oinstall 组是否有 `less /etc/oraInst.loc`
   * 确认dba 组是否有`grep dba /etc/group`
   * 创建 oinstall 和 dba 组 `sudo /usr/sbin/groupadd oinstall` `sudo  /usr/sbin/groupadd dba`
@@ -330,7 +330,6 @@ vm.hugetlb_shm_group = 1000
 # /etc/security/limits.conf 添加
 oracle	hard	nofile	65536
 oracle 	soft 	stack	10240
-oracle	hard	stack	10240
 ```
 
 ```
@@ -338,6 +337,15 @@ oracle	hard	stack	10240
 session required /lib/security/pam_limits.so
 ```
 __oracle用户退出并重新登录，使配置起效__
+
+
+- 创建需要的文件夹, 包括`Oracle base`和`Oracle data file`，并设置正确的用户、组和权限
+
+```
+mkdir -p /usr/oracleDB/
+chown -R oracle:oinstall /usr/oracleDB/
+chmod -R 755 /usr/oracleDB/
+```
 
 ### 安装过程
 
