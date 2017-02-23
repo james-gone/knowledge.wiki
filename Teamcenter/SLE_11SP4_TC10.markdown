@@ -407,7 +407,7 @@ cd /home/oracle/tools/ORACLE/12C/linuxamd64/database
   * Summary 汇总确认。开始 `Install`.
   * 安装进行中
   * 到95%时，提示需要以root用户执行2个脚本。
-  * 执行玩脚本，点击`ok`.
+  * 执行完脚本，点击`ok`.
   * 安装成功，点击 `Close`
   * 安装日志为：`usr/oraInventory/logs/installActions2017-02-16_05-36-10PM.log`
 
@@ -420,6 +420,7 @@ cd /home/oracle/tools/ORACLE/12C/linuxamd64/database
 
 ### 安装完成的配置
 
+- 配置监听服务
 
 
 
