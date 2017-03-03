@@ -24,7 +24,6 @@
   * 服务器端TC服务的安装、配置、调整优化、补丁、扩充性能
   * 系统备份，迁移、升级
   * 日常各服务运行情况监控
-- manager pool的管理员，建议更改名称
 
 
 ### DevConfig开发配置管理员
@@ -57,8 +56,13 @@
 - License 服务，操作系统用户，
 - Apache或者负载分发服务，操作系统用户
 - Web server ，操作系统用户，weblogic或者websphere管理员用户
+  * weblogic
 - Pool server, 操作系统用户，pool manager 用户
+  * manager
 - Oracle DB server ，操作系统用户，OracleDB管理员用户
+  * sys
+  * system
+  * infodba
 
 
 
