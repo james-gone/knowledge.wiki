@@ -31,6 +31,7 @@
   * weblogic `/usr/weblogic/`
   * tc `/usr/tc/`
 
+- oracle 安装用户 oracle 密码 tcAdmin
 
 ## SUSE 操作系统安装
 
@@ -420,8 +421,45 @@ cd /home/oracle/tools/ORACLE/12C/linuxamd64/database
 
 ### 安装完成的配置
 
-- 配置监听服务
+- 添加设置环境变量，在/etc/profile内添加
+  
+```
+export ORACLE_HOME=/usr/oracleDB/product/12.1.0/dbhome_1
+export PATH=$ORACLE_HOME/bin:$PATH
+```
 
+- 配置监听服务
+  * 启动监听界面 `netca`
+  * Listener configuration
+  * Add
+  * Listener name: LISTENER
+  * 默认TCP
+  * 默认端口 1521
+  * 不配置另一个
+  * 完成，finish
+  * 正常启动会看到以下的结果
+```
+Oracle Net Service Configuration:
+Configuration Listener:LISTENER
+Listener configuration complete.
+Oracle Net Listener Startup:
+    Running Listener Control:
+      /usr/oracleDB/product/12.1.0/dbhome_1/bin/lsnrctl start LISTENER
+    Listener Control complete.
+    Listener started successfully.
+```
+
+## Oracle Instance 数据库实例创建
+
+- 准备 Teamcenter 的数据库创建模板
+  * 从TC10.1的linux版本的安装包解压缩。`unzip Tc10.1.0_lnx64_1_of_2.zip & unzip Tc10.1.0_lnx64_2_of_2.zip`
+  * 从tc安装包内复制数据库创建模板到oracle创建数据库模板的文件夹内。
+```
+cp tc/db_scripts/oracle/* /usr/oracleDB/product/12.1.0/dbhome_1/assistants/dbca/templates/
+```
+
+- 用dbca创建数据库模板
+// 发现TC10支持的数据库平台是11gr2 ，没有写支持12c
 
 
 ## Teamcenter 2-tier 两层服务端安装
