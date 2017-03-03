@@ -20,19 +20,45 @@
 
 ### Product运行维护管理员
 
-
-
+- infodba
+  * 服务器端TC服务的安装、配置、调整优化、补丁、扩充性能
+  * 系统备份，迁移、升级
+  * 日常各服务运行情况监控
+- manager pool的管理员，建议更改名称
 
 
 ### DevConfig开发配置管理员
 
 
+- admin
+  * BMIDE 调整与部署
+  * Organization 组织、角色、人员、站点、卷
+  * Access 权限
+  * 系统环境变量，首选项配置
+
+- dcproxy
+  * Dispatcher调度相关配置
+  * Dispatcher 任务处理
+  * Dispatcher 运行情况监控
+  * 辅助的dba
 
 
 
 ### Business业务流程规范管理员
 
+- dba组内的实际用户
+  * Workflow template 流程模板. 流程模板少于5个，由1个管理员维护;多的时候分工负责不同的流程模板
+  * 流程错误处理
+  * 数据错误处理
+  * 流程规范的改进配置要求
 
+### Teamcenter服务器端的其他用户
+
+- License 服务，操作系统用户，
+- Apache或者负载分发服务，操作系统用户
+- Web server ，操作系统用户，weblogic或者websphere管理员用户
+- Pool server, 操作系统用户，pool manager 用户
+- Oracle DB server ，操作系统用户，OracleDB管理员用户
 
 
 
