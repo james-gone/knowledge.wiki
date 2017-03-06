@@ -461,6 +461,30 @@ cp tc/db_scripts/oracle/* /usr/oracleDB/product/12.1.0/dbhome_1/assistants/dbca/
 - 用dbca创建数据库模板
 // 发现TC10支持的数据库平台是11gr2 ，没有写支持12c
 
+- dbaca创建数据库
+  * 以oracle用户登录启动dbca
+  * 创建数据库`Create Database`
+  * 高级模式 `Advanced Mode`
+  * 选择创建的模板`Teamcenter Oracle11g`, 模板不匹配，不能创建。(tc10自带的模板，适应oracle11g.如果要安装tc11.2，需要用tc11.2的创建数据库模板。继续尝试，先创建通用数据库，然后在tem安装时，重新创建数据库)
+  * 选择定制数据库，`Custom Database`
+  * 设定数据库名称即SID。`Global Database Name: oracle12c`和默认自动`SID:oracle12c`
+  * 默认的EM端口
+  * 使用相同的管理员密码.`Use the Same Administrative Password for All Accounts.` Password `oracle12c`
+  * 确认监听端口，及监听状态是已经启动`Status:Up`
+  * 数据库存储使用文件系统，保持默认的选择。
+  * 数据库组件确认，保持默认
+  * 初始化参数设定：内存、块大小和进程数、字符集、连接模式
+    + 内存默认，最大调用系统40%的内存。
+    + 块大小，默认8192字节。进程数默认300. 生产系统需要调大到1500以上，看服务器的实际负载.
+    + 字符集，多种混合环境使用`Use Unicode(AL32UTF8)`.多种混合环境，包括多种服务器操作系统，多种语言环境。单一中文Windows环境使用`ZHS16GBK`
+    + 连接模式，默认，`Dedicated Server Mode`
+  * 创建数据库`Create Database`
+  * `Finish`，开始创建数据库。
+
+```
+ssh -X oracle@192.168.56.101
+dbca
+```
 
 ## Teamcenter 2-tier 两层服务端安装
 
