@@ -490,9 +490,116 @@ dbca
 
 ### 安装准备
 
+- 创建tc安装文件夹目录并授予用户tcAdmin权限
+
+```
+sudo mkdir /usr/Siemens
+chown -R tcAdmin /usr/Siemens
+```
+
+- 解压缩tc10.1的安装包到/tmp文件夹内
+
+```
+mkdir /tmp/tc10.1
+unzip ~/tools/TC/install-media/10.1.0/Tc10.1.0_lnx64_1_of_2.zip -d /tmp/tc10.1/
+unzip ~/tools/TC/install-media/10.1.0/Tc10.1.0_lnx64_2_of_2.zip -d /tmp/tc10.1/
+
+mkdir /tmp/tc10.1otw
+unzip ~/tools/TC/install-media/10.1.0/Tc10.1.0_otw.zip -d /tmp/tc10.1otw/
+```
+
+- SPLM License server 授权软件服务安装和授权文件配置. 没有安装好License服务，不能正常完成TC的安装。
+  * 解压缩从GTAC下载的最新版 SPLM license 软件。
+  * suse和radhat安装需要`LSB 4.0`. 通过`rpm -qa lsb`可以查看到安装的版本。
+  * 准备好license文件,TC10适用的授权文件, 重命名为tc10.lic。修改SERVER行为`SERVER SLE11SP4TC10 ANY 28000`
+  * 给`SPLMLicenseServer_v8.2.2_linux_setup.bin` 添加可执行权限。`chmod +x SPLMLicenseServer_v8.2.2_linux_setup.bin`
+  * 以命令行方式启动安装.`sudo ./SPLMLicenseServer_v8.2.2_linux_setup.bin -i console` 需要root权限.
+    + 选择安装语言，2
+    + 回车继续安装
+    + 保持默认的安装位置`/usr/Siemens/PLMLicenseServer`
+    + 输入完整的license文件的路径地址。`/usr/Siemens/tc10.lic`
+    + 输入启动license服务的用户名`tcAdmin`
+    + 确认信息，回车继续。
+    + 完成安装，回车退出。
+  * 查看license服务情况`./splmld_cntl status`. 启动、停止、重启分别是`start, stop, restart`.
+  * 查看license使用情况。`./lmutil lmstat -a`. lmutil还有其它使用方式，用`./lmutil -h`查看。
+
 ### 安装过程
 
+- 启动安装, 以指定jre位置的方式，启动tem安装
+
+```
+./tem.sh -jre /usr/java/jdk1.7.0_80/jre/
+
+```
+
+- 选择安装过程语言 `English`
+- 选择`Install`, 开始安装
+- 更改或者保持默认的配置ID
+- Solutions解决方案选择`Corporate Server`, `Rich Client 2-tier`, `Business Modeler IDE`
+- Features功能模块选择
+  * Teamcenter Foundation
+  * Teamcenter Rich Client 2-tier
+  * Business Modeler IDE 2-tier
+  * 默认会有勾选 `File Management-->FMS Server Cache`
+  * Installation Directory 安装位置 `/usr/Siemens/Teamcenter10`
+- FSC 保持默认
+  * FSC ID: `FSC_SLE11SP4TC10_tcAdmin`
+  * Port：4544
+  * 默认勾选为master
+  * 点击`Advanced...`, 可以修改FSC Cache的存储位置，Proxy代理， FCC默认的配置（比如将FCC的缓存更改为8000MB), volume卷配置，外部站点等。
+- 操作系统用户的密码
+- Foundation安装的类型
+  * Create and populate database, create new data directory. 创建并填充数据库，创建新的数据文件目录。没有创建数据库时，选择这个。
+  * Populdate database, create new data directory. 已经用模板创建了数据库的时候，选择这个。填充数据库，并创建数据文件目录。
+  * Create new data directory using existing populated database. 创建新的数据文件目录，并使用已有填充的数据库。
+  * Use populated database and existing data directory. 使用已有的数据库和数据文件目录。
+- Foundaton Database. 数据库基础。
+  * 选择数据库服务，Oracle
+  * Host，数据库服务机器名，默认SLE11SP4TC10
+  * Service: oracle12c. 服务名
+  * Port: 1521. 端口
+  * User: 新建的数据库用户名 infodba. 密码和确认密码。infodba
+  * System User：system. 数据库的系统用户名，及密码。
+  * 数据库的路径。`/usr/oracleDB/product/12.1.0/dbhome_1/`
+- Volume Information
+  * Name: volume 卷存储的名称
+  * Directory: `/usr/Siemens/volume` , 卷存储的目录。
+- Foundation Settings
+  * 临时传输卷的目录文件夹位置，保持默认。
+  * 默认勾选创建 服务端缓存和客户端缓存
+- Flex License Client
+  * 点击Add 添加 `28000@SLE11SP4TC10`
+- Teamcenter Administrative User，默认的TC管理员用户,infodba
+- 默认的密码文件夹
+- FCC，使用新的FCC
+- FCC Parents，即FSC的地址，确认正确即可。
+- TcServer Character Encoding Settings。服务器端字符集。选择UTF8.要和数据库保持一致。
+- 2-tier server settings. 2层服务器端设置。
+  * TC_DATA的文件夹目录，和连接的名称。
+  * 点击 Advanced 更改 Activation Mode 为 PER_CLIENT。
+- 不安装Help文件
+- 可选，设定JDK的路径`/usr/java/jdk1.7.0_80`
+- Business Modeler IDE Client. BMIDE的模板，默认只有`Teamcenter Foundation(foundation)`
+- 确认安装信息，Start开始安装
+- Show Details可以查看执行情况。
+- 安装完成，提示有环境变量的变化，需要重新登录以是的改变起效。
+
 ### 安装完成的配置
+
+- 以非root用户安装完成后，需要执行root权限脚本
+  * 在TC_ROOT/instal目录下
+  * root_post_tasks_id.ksh
+```
+sudo ./root_post_tasks_1703061520.ksh
+```
+- 启动2层胖客户端确认
+```
+tcAdmin@SLE11SP4TC10:/usr/Siemens/Teamcenter10/portal> ./start_portal 
+```
+- 创建1个dataset，并上传本地文件。在查看内能够看到预览。确认安装正常。
+
+- 创建快照备份
 
 ## Teamcenter 4-tier 四层服务端安装
 
