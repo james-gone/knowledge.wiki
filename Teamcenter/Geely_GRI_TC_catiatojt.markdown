@@ -37,12 +37,12 @@
 
 1. prddisp1(172.18.88.5) 上 FMSTransferTOOL 
 
-2. prddisp2(172.18.88.4) 共配置了4个Module catiav5tojtdirect CATPart保存转换服务.
-1个 asyncservice	责信度检查更新服务
-1个 catiav5tojtdirectbigdata 1 位于 prddisp2(172.18.88.4) CATPart大于80MB以上的数模的分流转换服务，设定时间24小时。
+2. prddisp2(172.18.88.4) 共配置了4个Module catiav5tojtdirect CATPart保存转换服务。
+1个 asyncservice	责信度检查更新服务。
+1个 catiav5tojtdirectbigdata  CATPart大于80MB以上的数模的分流转换服务，设定时间24小时。
 
 3. prddisp3(172.18.88.3) 共配置了5个Module catiav5tojtdirect CATPart保存转换服务.
-1个 catiav5tojtdirectbigdata 1 位于 prddisp2(172.18.88.4) CATPart大于80MB以上的数模的分流转换服务，设定时间24小时。
+1个 catiav5tojtdirectbigdata  CATPart大于80MB以上的数模的分流转换服务，设定时间24小时。
 
 - 补充说明
 
