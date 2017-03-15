@@ -45,5 +45,36 @@ http://download.virtualbox.org/virtualbox/5.1.16/VirtualBox-5.1.16-113841-Win.ex
 
 - 点击`Start`，启动虚拟机。
 
+- 选择 Installation 开始安装
+- 默认 English(US), 勾选`I Agree to the License Terms.` __Next__
+- 安装程序初始化中，完成后点击__Next__
+- Media Check (usrional)
+- Select Mode
+  * 默认 New Installation
+- 区域和时区设定
+  * Regin:  Asia
+  * Time Zone: Beijing
+- Choose Scenario
+  * 默认 Physical Machine
+- 确认安装配置，开始安装
+  * 默认分区只设置了swap和root
+- 安装开始
+- 安装完成后，重新启动
+默认选择从硬盘启动
+- 开始配置
+- 设置root管理员的password。`tcAdmin`
+- Hostname:`SLE11SP4TC10`
+- 关闭防火墙(正式系统需要配置好)
+- 开启SSH服务，可以用ssh远程访问
+- 不测试互联网连接
+- 默认网络服务配置
+  * 默认的CA 管理
+  * 不配置LDAP服务
+- 用户认证模式
+  * 默认的Local(/etc/passwd)
+- 新建本地用户
+  * Username:tcAdmin/tcAdmin
+- 硬件确认
+- 安装完成
 
 
