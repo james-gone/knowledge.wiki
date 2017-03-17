@@ -30,3 +30,17 @@ mkdir 228
 sudo mount -t cifs -o username='admin',password='admin' //192.168.1.228/software2 228
 ```
 
+
+
+### 压缩和解压缩
+
+tar.gz 的包
+```
+tar -zcvf /home/xahot.tar.gz /xahot
+tar -zcvf ##打包后生成的文件名全路径 要打包的目录
+```
+
+zip 压缩当前的文件夹。unzip 是解压缩
+```
+zip -r ./xahot.zip ./*  ###-r表示递归
+```
