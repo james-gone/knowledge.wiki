@@ -12,11 +12,30 @@
 
 ```
 \# 导入
-\# To import the site preferences in an XML file, skipping the processing for all
-\# To preferences in the XML file that exist in the database, enter the following command
-\# on a single line:
+\# To import the site preferences in an XML file, \
+\# skipping the processing for all.
+\# To preferences in the XML file that exist in the database, 
+\# enter the following command on a single line:
 preferences_manager -u=infodba -p=password -g=dba -mode=import \
 -scope=SITE -file=C:\temp\site_pref.xml -action=SKIP
 
 ```
 
+```
+\# 导出
+\# enter the following command on a single line:
+preferences_manager -u=infodba -p=password -g=dba -mode=export \
+-scope=SITE -file=/tmp/site_pref.xml
+
+```
+
+
+- excuted 
+
+```
+ssh infodba@prdentsvr
+cd /app/Siemens/Teamcenter10/bin
+preferences_manager -u=admin -p=admin-password -g=dba -mode=export -scope=SITE \
+-out_file=/home/infodba/preference$(date +%Y%m$d).xml \
+-report_file=/home/infodba/preference_export$(date +%Y%m%d).log
+```
