@@ -289,7 +289,7 @@ java -version
 
 - 设置参数的方法
   * 新建 `/etc/sysctl.conf` 文件
-  * 设置启动时加载该文件  `/sbin/chkconfig boot.sysctl.on`
+  * 设置启动时加载该文件  `/sbin/chkconfig boot.sysctl on`
   * 更新并确认当前系统内的参数配置 `/sbin/sysctl -p` 更改参数配置后，记得加载
   * 设置oinstall组创建共享内存段的权限
     + 查看和确认oinstall组的GID `cat /etc/group`
